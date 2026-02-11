@@ -1,0 +1,110 @@
+<div class="property-overview sticky-top" data-aos="fade-up" data-aos-delay="200">
+
+  <div class="price-tag">{{ priceText() }}</div>
+
+  <div class="property-status"
+       [class.text-success]="room().status === 'AVAILABLE'"
+       [class.text-warning]="room().status === 'RENTED'"
+       [class.text-muted]="room().status === 'HIDDEN'">
+    {{ room().status }}
+
+    @if (room().verifiedListing) {
+      <span class="badge bg-success ms-2">
+        <i class="bi bi-patch-check"></i> Verified
+      </span>
+    }
+  </div>
+
+  <div class="property-address mt-3">
+    <h5 class="mb-1">{{ room().name }}</h5>
+    <p class="mb-0 text-muted">
+      <i class="bi bi-geo-alt"></i>
+      {{ addressText() || 'No address' }}
+    </p>
+  </div>
+
+  <hr>
+
+  <div class="property-stats">
+
+    @if (room().roomSize) {
+      <div class="stat-item">
+        <i class="bi bi-rulers"></i>
+        <div>
+          <span class="value">{{ room().roomSize }}</span>
+          <span class="label">m²</span>
+        </div>
+      </div>
+    }
+
+    @if (room().floor != null) {
+      <div class="stat-item">
+        <i class="bi bi-building"></i>
+        <div>
+          <span class="value">{{ room().floor }}</span>
+          <span class="label">Floor</span>
+        </div>
+      </div>
+    }
+
+    @if (room().maxOccupants) {
+      <div class="stat-item">
+        <i class="bi bi-people"></i>
+        <div>
+          <span class="value">{{ room().maxOccupants }}</span>
+          <span class="label">Max occupants</span>
+        </div>
+      </div>
+    }
+
+    @if (room().distanceToCenter != null) {
+      <div class="stat-item">
+        <i class="bi bi-geo"></i>
+        <div>
+          <span class="value">{{ room().distanceToCenter }}</span>
+          <span class="label">km to center</span>
+        </div>
+      </div>
+    }
+
+    @if (room().depositRequired) {
+      <div class="stat-item">
+        <i class="bi bi-cash-coin"></i>
+        <div>
+          <span class="value">{{ room().depositAmount ?? 0 }}</span>
+          <span class="label">Deposit</span>
+        </div>
+      </div>
+    }
+
+    @if (room().availableFrom) {
+      <div class="stat-item">
+        <i class="bi bi-calendar"></i>
+        <div>
+          <span class="value">
+            {{ room().availableFrom | date:'mediumDate' }}
+          </span>
+          <span class="label">Available from</span>
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <hr>
+
+  <div class="d-grid gap-2">
+    <a class="btn btn-primary" [href]="'tel:' + room().contactPhone">
+      <i class="bi bi-telephone"></i> Call
+    </a>
+
+    @if (whatsappLink()) {
+      <a class="btn btn-outline-success"
+         [href]="whatsappLink()!"
+         target="_blank"
+         rel="noopener">
+        <i class="bi bi-whatsapp"></i> WhatsApp
+      </a>
+    }
+  </div>
+</div>
